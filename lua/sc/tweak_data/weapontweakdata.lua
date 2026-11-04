@@ -34035,7 +34035,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 				}
 				self.sickle.recategorize = { "wpn_special", "heavy_ar" }
 				self.sickle.damage_type = "assault_rifle"
-				self.sickle.CLIP_AMMO_MAX = 87
+				self.sickle.CLIP_AMMO_MAX = 106
 				self.sickle.AMMO_MAX = self.sickle.CLIP_AMMO_MAX * 4
 				self.sickle.ammo_ratio = 2
 				self.sickle.sms = 0.5
@@ -34081,7 +34081,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 				--self.sickle.weapon_hold = "ching"
 				--self.sickle.no_auto_anims = true
 				self.sickle.object_damage_mult = 0.5 --scaled to match the object damage of a 30 damage weapon
-				self.sickle.spin_up_t = 0.5
+				self.sickle.spin_up_t = 0.33
 				self.sickle.spin_down_t = 0.0001
 				self.sickle.sounds.magazine_empty = "wp_sentrygun_swap_ammo"
 				self.sickle.sounds.spin_start = "hailstorm_shotgun_fire_charge"

@@ -45830,8 +45830,8 @@ Hooks:PostHook( WeaponFactoryTweakData, "create_bonuses", "SC_mods", function(se
 				battery_mag = {
 					no_tracers = true, --this just disables the automatic application of starwars tracers
 					allow_anim_mults = true,
-					regen_ammo_time = 2,
-					regen_rate = 6.96,
+					regen_ammo_time = 1.75,
+					regen_rate = 6.50,
 					can_reload = true,
 					allow_anims = true,
 					empty_no_regen = true,

@@ -10,6 +10,8 @@
 	<mission path="bounce_lights/bounce_lights" script_data_type="binary"/>
 	<continent path="pc_only/pc_only" script_data_type="binary"/>
 	<mission path="pc_only/pc_only" script_data_type="binary"/>
+	<continent path="coverpoints/coverpoints" script_data_type="binary"/>
+	<mission path="coverpoints/coverpoints" script_data_type="binary"/>
 	<continent path="editor_only/editor_only" script_data_type="binary"/>
 	<mission path="editor_only/editor_only" script_data_type="binary"/>
 	<continent path="lightfx/lightfx" script_data_type="binary"/>

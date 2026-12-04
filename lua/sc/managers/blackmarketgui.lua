@@ -583,30 +583,33 @@ function BlackMarketGui:populate_mods(data)
 end
 
 function BlackMarketGui:choose_weapon_mods_callback(data)
+	local new_node_data = {}
 	local dropable_mods = managers.blackmarket:get_dropable_mods_by_weapon_id(data.name, {
 		category = data.category,
 		slot = data.slot
 	})
 	local factory_id = managers.weapon_factory:get_factory_id_by_weapon_id(data.name)
 	local default_blueprint = managers.weapon_factory:get_default_blueprint_by_factory_id(factory_id)
-	local new_node_data = {}
 	local cosmetic_instances = managers.blackmarket:get_cosmetics_instances_by_weapon_id(data.name)
 	local all_cosmetics = managers.blackmarket:get_cosmetics_by_weapon_id(data.name)
-	local bmm = managers.blackmarket
-	local is_tam_f = bmm.is_weapon_skin_tam
-	local all_skins_td = tweak_data.blackmarket.weapon_skins
-	local is_steam = SystemInfo:distribution() == Idstring("STEAM")
-	local cosmetic_td = nil
 
-	local weapon_id = data.name
-	local weapon_tweak = tweak_data.weapon
-	local has_type_override = weapon_tweak[ weapon_id ] and weapon_tweak[ weapon_id ].override_mod_type_name
+	all_cosmetics = table.filter(all_cosmetics, function(weapon_skin, skin_id)
+		return weapon_skin.is_marketable ~= false
+	end)
 
-	for id, data in pairs(all_cosmetics) do
-		cosmetic_td = all_skins_td[id]
+	do
+		local bmm = managers.blackmarket
+		local is_tam_f = bmm.is_weapon_skin_tam
+		local all_skins_td = tweak_data.blackmarket.weapon_skins
+		local is_steam = IS_STEAM
+		local cosmetic_td
 
-		if not is_steam and not cosmetic_td.is_a_color_skin and not cosmetic_td.is_a_unlockable or is_tam_f(bmm, id) then
-			all_cosmetics[id] = nil
+		for id, data in pairs(all_cosmetics) do
+			cosmetic_td = all_skins_td[id]
+
+			if not is_steam and not cosmetic_td.is_a_color_skin and not cosmetic_td.is_a_unlockable or is_tam_f(bmm, id) then
+				all_cosmetics[id] = nil
+			end
 		end
 	end
 
@@ -614,7 +617,7 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 		local inventory_tradable = managers.blackmarket:get_inventory_tradable()
 		local td = tweak_data.blackmarket.weapon_skins
 		local rtd = tweak_data.economy.rarities
-		local x_td, y_td, x_rar, y_rar, x_quality, y_quality, weapon_skin_id = nil
+		local x_td, y_td, x_rar, y_rar, x_quality, y_quality, weapon_skin_id
 
 		local function sort_func_instances(x, y)
 			x_td = td[inventory_tradable[x].entry]
@@ -627,14 +630,14 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 			end
 
 			if inventory_tradable[x].entry ~= inventory_tradable[y].entry then
-				return inventory_tradable[y].entry < inventory_tradable[x].entry
+				return inventory_tradable[x].entry > inventory_tradable[y].entry
 			end
 
 			x_quality = tweak_data.economy.qualities[inventory_tradable[x].quality]
 			y_quality = tweak_data.economy.qualities[inventory_tradable[y].quality]
 
 			if x_quality.index ~= y_quality.index then
-				return y_quality.index < x_quality.index
+				return x_quality.index > y_quality.index
 			end
 
 			return y < x
@@ -647,10 +650,10 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 			y_rar = rtd[y_td.rarity or "common"]
 
 			if x_rar.index ~= y_rar.index then
-				return y_rar.index < x_rar.index
+				return x_rar.index > y_rar.index
 			end
 
-			return y.id < x.id
+			return x.id > y.id
 		end
 
 		table.sort(cosmetic_instances, sort_func_instances)
@@ -699,7 +702,7 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 		table.insert(sort_mods, id)
 	end
 
-	table.sort(sort_mods, function (x, y)
+	table.sort(sort_mods, function(x, y)
 		return x < y
 	end)
 
@@ -708,7 +711,7 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 		local crafted = managers.blackmarket:get_crafted_category(data.category)[data.slot]
 		local factory_id = crafted.factory_id
 		local default_blueprint = managers.weapon_factory:get_default_blueprint_by_factory_id(factory_id)
-		local default_mod = nil
+		local default_mod
 		local ids_id = Idstring(id)
 
 		local fake_id = nil
@@ -726,9 +729,9 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 		end
 
 		local sort_td = tweak_data.blackmarket.weapon_mods
-		local x_td, y_td, x_pc, y_pc = nil
+		local x_td, y_td, x_pc, y_pc
 
-		table.sort(my_mods, function (x, y)
+		table.sort(my_mods, function(x, y)
 			x_td = sort_td[x[1]]
 			y_td = sort_td[y[1]]
 			x_pc = x_td.value or x_td.pc or x_td.pcs and x_td.pcs[1] or 10
@@ -806,6 +809,7 @@ function BlackMarketGui:choose_weapon_mods_callback(data)
 		slot = data.slot
 	}
 	new_node_data.blur_fade = self._data and self._data.blur_fade
+
 	local open_node = data.open_node or self._inception_node_name or "blackmarket_node"
 
 	self:_start_crafting_weapon(data, new_node_data)

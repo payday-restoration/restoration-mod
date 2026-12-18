@@ -5201,7 +5201,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 
 	--self:_init_new_weapon_sync(weapon_data)
 	--self:_init_new_weapon_sync_crew()
-	local tact_rel = {'deagle','colt_1911','usp','p226','g22c','glock_17','glock_18c','b92fs','ppk','mp9','new_mp5','mp7','p90','olympic','akmsu','akm','akm_gold','ak74','m16','amcar','new_m4','ak5','s552','g36','aug','saiga','new_m14','scar','fal','rpk','msr','r93','m95','famas','galil','g3','scorpion','benelli','serbu','r870','ksg','g26','spas12','l85a2','vhs','hs2000','tec9','asval','sub2000','polymer','wa2000','model70','sparrow','m37','sr2','pl14','tecci','hajk','boot','packrat','schakal','desertfox','tti','siltstone','flint','coal','lemming','breech','basset','shrew','corgi','shepheard','komodo','legacy','beer','czech','stech','r700','holt','maxim9','fmg9','china','scout','qbu88','m1897','sko12','victor','hcar','awp','supernova','m590','m45','pm9','baka','type54','m1911','vityaz','groza','contraband','shak12','winchester1874','sbl','arbiter','pmm'}
+	local tact_rel = {'deagle','colt_1911','usp','p226','g22c','glock_17','glock_18c','b92fs','ppk','mp9','new_mp5','mp7','p90','olympic','akmsu','akm','akm_gold','ak74','m16','amcar','new_m4','ak5','s552','g36','aug','saiga','new_m14','scar','fal','rpk','msr','r93','m95','famas','galil','g3','scorpion','benelli','serbu','r870','ksg','g26','spas12','l85a2','vhs','hs2000','tec9','asval','sub2000','polymer','wa2000', 'perry', 'model70','sparrow','m37','sr2','pl14','tecci','hajk','boot','packrat','schakal','desertfox','tti','siltstone','flint','coal','lemming','breech','basset','shrew','corgi','shepheard','komodo','legacy','beer','czech','stech','r700','holt','maxim9','fmg9','china','scout','qbu88','m1897','sko12','victor','hcar','awp','supernova','m590','m45','pm9','baka','type54','m1911','vityaz','groza','contraband','shak12','winchester1874','sbl','arbiter','pmm'}
 	for i, wep_id in ipairs(tact_rel) do
 		self[wep_id].tactical_reload = 1
 		self[wep_id].has_description = false
@@ -5503,7 +5503,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 		self[ wep_id ].damage_type = "sniper"
 	end
 
-	recat = { "siltstone", "r93", "desertfox", "mosin", "model70", "wa2000", "bessy"}
+	recat = { "siltstone", "r93", "desertfox", "mosin", "perry", "model70", "wa2000", "bessy"}
 	for i, wep_id in ipairs(recat) do
 		self[ wep_id ].recategorize = { "heavy_snp" }
 		self[ wep_id ].damage_type = "sniper"
@@ -5529,7 +5529,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 	recat = {
 		"peacemaker","model3",
 		"r870","ksg","boot","m37","m1897","m590","supernova","huntsman","b682","coach",
-		"winchester1874","mosin","m95","r93","msr","model70","r700","sbl","desertfox","scout","awp","bessy",
+		"winchester1874","mosin","m95","r93","msr","perry","model70","r700","sbl","desertfox","scout","awp","bessy",
 		"flamethrower_mk2","system","kacchainsaw_flamethrower","money",
 		"kacchainsaw","m134","shuno",
 		"china"
@@ -13379,6 +13379,45 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 						self.mosin.timers.reload_exit_empty = 1.6
 						self.mosin.timers.reload_exit_not_empty = 1.6
 
+					--PERRY THE PLATYPUS????
+						self.perry.upgrade_blocks = nil
+						self.perry.has_description = true
+						self.perry.AMMO_MAX = 20
+						self.perry.CLIP_AMMO_MAX = 5
+						self.perry.fire_mode_data.fire_rate = 1
+						self.perry.fire_rate_multiplier = 0.93
+						self.perry.kick = self.stat_info.kick_tables.vertical_kick
+						self.perry.muzzleflash = "effects/payday2/particles/weapons/big_762_auto_fps"
+						self.perry.supported = true
+						self.perry.ads_speed = 0.380
+						self.perry.damage_falloff = {
+							start_dist = 3700,
+							end_dist = 8500,
+							min_mult = 0.3334
+						}
+						self.perry.stats = {
+							damage = 180,
+							spread = 99,
+							recoil = 45,
+							spread_moving = 9,
+							zoom = 1,
+							concealment = 23,
+							suppression = 5,
+							alert_size = 2,
+							extra_ammo = 101,
+							total_ammo_mod = 400,
+							value = 9,
+							reload = 25
+						}
+						self.perry.stats_modifiers = nil
+						self.perry.panic_suppression_chance = 0.05
+						self.perry.reload_speed_multiplier = 0.88
+						self.perry.reload_not_empty_speed_multiplier = 1.125
+						self.perry.timers.reload_not_empty = 2.7
+						self.perry.timers.reload_exit_not_empty = 0.6
+						self.perry.timers.reload_empty = 2.7
+						self.perry.timers.reload_exit_empty = 1.6
+
 					--Platypus 70 (Winchester Model 70)
 						self.model70.upgrade_blocks = nil
 						self.model70.has_description = true
@@ -14391,7 +14430,7 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 						self.m590.timers.shotgun_reload_exit_empty = 0.7
 
 
-					--WA2000 of shotguns (how do we get a surplus of these)
+					--WA2000 of shotguns (how do we even have a surplus of these)
 						--self.bleckert.desc_id = nil
 						--self.bleckert.has_description = true
 						self.bleckert.muzzleflash = "effects/payday2/particles/weapons/big_51b_auto_fps" --"effects/particles/shotgun/shotgun_gen"
@@ -38383,13 +38422,13 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 						6,
 						0.3,
 						srm = {
-							0.04,
+							0.05,
 							{0.65, 1},
-							4
+							3
 						},
 						sam = {
 							mod = 1.5,
-							init = (weap.always_hipfire and 1) or 4,
+							init = (weap.always_hipfire and 1) or 3,
 							final = 1,
 							start = 2
 						}
@@ -38401,13 +38440,13 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 						5.5,
 						0.2,
 						srm = {
-							0.025,
+							0.03,
 							{0.65, 1},
-							6
+							5
 						},
 						sam = {
 							mod = 1,
-							init = (weap.always_hipfire and 1) or 4,
+							init = (weap.always_hipfire and 1) or 3,
 							final = 1,
 							start = 2
 						}
@@ -38419,13 +38458,13 @@ Hooks:PostHook( WeaponTweakData, "init", "SC_weapons", function(self)
 						5,
 						0.1,
 						srm = {
-							0.015,
+							0.02,
 							{0.5, 1},
-							6
+							5
 						},
 						sam = {
 							mod = 1.5,
-							init = (weap.always_hipfire and 1) or 4,
+							init = (weap.always_hipfire and 1) or 3,
 							final = 1,
 							start = 2
 						}

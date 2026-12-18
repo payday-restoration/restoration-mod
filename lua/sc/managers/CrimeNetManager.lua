@@ -1,3 +1,4 @@
+-- 20% random chance for jobs to be Pro Jobs (One Down) instead
 function CrimeNetManager:_get_jobs_by_jc()
 	local t = {}
 	local plvl = managers.experience:current_level()
@@ -8,7 +9,9 @@ function CrimeNetManager:_get_jobs_by_jc()
 		local is_not_wrapped = not tweak_data.narrative.jobs[job_id].wrapped_to_job
 		local dlc = tweak_data.narrative:job_data(job_id).dlc
 		local is_not_dlc_or_got = not dlc or managers.dlc:is_dlc_unlocked(dlc)
-		local pass_all_tests = is_cooldown_ok and is_not_wrapped and is_not_dlc_or_got
+		local is_not_variation_wrapper = tweak_data.narrative.jobs[job_id].job_wrapper or not tweak_data.narrative.jobs[job_id].variation_wrapper
+		local pass_all_tests = is_cooldown_ok and is_not_wrapped and is_not_dlc_or_got and is_not_variation_wrapper
+
 		pass_all_tests = pass_all_tests and not tweak_data.narrative:is_job_locked(job_id)
 
 		if pass_all_tests then
@@ -27,6 +30,7 @@ function CrimeNetManager:_get_jobs_by_jc()
 				if is_not_level_locked then
 					t[job_jc] = t[job_jc] or {}
 					
+					-- Here!
 					-- Change below to whatever value
 					if math.random() < 0.2 then
 						table.insert(t[job_jc], {
@@ -37,7 +41,7 @@ function CrimeNetManager:_get_jobs_by_jc()
 							color_lerp = job_data.color_lerp or nil,
 							one_down = one_down_active
 						})
-					end
+					end					
 
 					table.insert(t[job_jc], {
 						job_id = job_id,

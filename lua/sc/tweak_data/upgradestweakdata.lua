@@ -72,7 +72,8 @@ Hooks:PostHook(UpgradesTweakData, "init", "ResLevelTableInit", function(self, tw
 				name_id = "lvl_10",
 				upgrades = {
 					"cutters",
-					"shawn"
+					"shawn",
+					"no69"
 				}
 			},	
 		l12 = {

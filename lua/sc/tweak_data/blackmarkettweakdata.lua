@@ -1860,6 +1860,7 @@ function BlackMarketTweakData:_init_projectiles(tweak_data)
 		"dart_revive",
 		"laser_watch",
 		"flun_flare",
+		"no69",
 		--Resmod projectiles
 		"bravo_frag",
 		"cluster_fuck",
@@ -1930,6 +1931,8 @@ function BlackMarketTweakData:_init_projectiles(tweak_data)
 	self.projectiles.dada_com.base_pickup_chance = {0.0125, 0.025}
 	self.projectiles.frag_com.max_amount = 3
 	self.projectiles.frag_com.base_pickup_chance = {0.0125, 0.025}
+	self.projectiles.no69.max_amount = 5
+	self.projectiles.no69.base_pickup_chance = {0.0125, 0.025}
 	self.projectiles.dynamite.max_amount = 3
 	self.projectiles.dynamite.base_pickup_chance = {0.0125, 0.025}
 	self.projectiles.sticky_grenade.throw_shout = nil
@@ -1970,6 +1973,7 @@ function BlackMarketTweakData:_init_projectiles(tweak_data)
 	self.projectiles.frag.no_cheat_count = true
 	self.projectiles.dynamite.no_cheat_count = true
 	self.projectiles.frag_com.no_cheat_count = true
+	self.projectiles.no69.no_cheat_count = true
 	self.projectiles.dada_com.no_cheat_count = true
 	self.projectiles.sticky_grenade.no_cheat_count = true
 	self.projectiles.molotov.no_cheat_count = true

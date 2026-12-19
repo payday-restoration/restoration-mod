@@ -682,6 +682,13 @@ tweak_data.projectiles.dynamite.player_damage = 45
 tweak_data.projectiles.dynamite.curve_pow = 0.5
 tweak_data.projectiles.dynamite.range = 400
 
+--Impact Grenade--
+tweak_data.projectiles.no69.is_explosive = true
+tweak_data.projectiles.no69.damage = 54
+tweak_data.projectiles.no69.player_damage = 27
+tweak_data.projectiles.no69.curve_pow = 0.75
+tweak_data.projectiles.no69.range = 350
+
 --Community Frag--
 tweak_data.projectiles.frag_com.is_explosive = true
 tweak_data.projectiles.frag_com.damage = 90
@@ -1114,7 +1121,7 @@ end
 	end
 
 velocity = {
-	'frag','frag_com','dada_com','fir_com','wpn_gre_electric','concussion','poison_gas_grenade','sticky_grenade',
+	'frag','frag_com','no69','dada_com','fir_com','wpn_gre_electric','concussion','poison_gas_grenade','sticky_grenade',
 	'dynamite','molotov'
 }
 --[[

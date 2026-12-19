@@ -1932,7 +1932,7 @@ function BlackMarketTweakData:_init_projectiles(tweak_data)
 	self.projectiles.frag_com.max_amount = 3
 	self.projectiles.frag_com.base_pickup_chance = {0.0125, 0.025}
 	self.projectiles.no69.max_amount = 5
-	self.projectiles.no69.base_pickup_chance = {0.0125, 0.025}
+	self.projectiles.no69.base_pickup_chance = {0.01625, 0.0325}
 	self.projectiles.dynamite.max_amount = 3
 	self.projectiles.dynamite.base_pickup_chance = {0.0125, 0.025}
 	self.projectiles.sticky_grenade.throw_shout = nil

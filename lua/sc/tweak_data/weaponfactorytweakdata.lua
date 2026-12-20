@@ -16110,6 +16110,25 @@ end
 					self.wpn_fps_snp_model70_npc.uses_parts = deep_clone(self.wpn_fps_snp_model70.uses_parts)
 				end)
 
+			--WALTHER RS3
+				Hooks:PostHook(WeaponFactoryTweakData, "_init_perry", "resmod_perry", function(self)
+
+					self.parts.wpn_fps_snp_perry_stock_plastic.supported = true
+					self.parts.wpn_fps_snp_perry_stock_plastic.stats = deep_clone(stocks.fixed_to_hvy_acc_stats)
+					self.parts.wpn_fps_snp_perry_stock_plastic.custom_stats = deep_clone(stocks.fixed_to_hvy_acc_stats)
+
+					self.parts.wpn_fps_snp_perry_barrel_long.supported = true
+					self.parts.wpn_fps_snp_perry_barrel_long.stats = deep_clone(barrels.long_b2_stats)
+					self.parts.wpn_fps_snp_perry_barrel_long.custom_stats = deep_clone(barrels.long_b2_stats)
+					
+					self.parts.wpn_fps_snp_perry_barrel_short_supp.supported = true
+					self.parts.wpn_fps_snp_perry_barrel_short_supp.stats = {
+						value = 2,
+						suppression = 12,
+						alert_size = -1
+					}
+				end)
+
 			--DT SRS
 				Hooks:PostHook(WeaponFactoryTweakData, "_init_desertfox", "resmod_desertfox", function(self)
 

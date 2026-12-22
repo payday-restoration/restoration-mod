@@ -817,6 +817,7 @@
 			<divider name="tod_divider" size="16"/>
 			<button name="DebugOptions" disabled="true"/>
 			<divider name="tod_divider" size="8"/>
+			<option type="bool" default_value="true" name="LogSpawnGroups"/>
 			<option type="bool" default_value="false" name="LogOutfitStrings"/>
         </options>
     </Options>

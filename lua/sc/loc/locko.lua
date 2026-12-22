@@ -429,9 +429,11 @@ Hooks:Add("LocalizationManagerPostInit", "ResMod_english_Localization_Init", fun
 					["RestorationModBWAResmodADSSwayStrDescID"] = "정조준 중 주변을 둘러볼 때 무기가 움직이는 양을 기본 움직임에 비레해 변경합니다. (기본값 0.05)",
 
 		["RestorationModDebugOptionsTitleID"] = "===디버그 옵션===",
-		["RestorationModDebugOptionsDescID"] = "디버깅용 옵션 - 이 옵션은 켜두지 마십시오!",
-			["RestorationModLogOutfitStringsTitleID"] = "복장 스트링 호출 로그",
-			["RestorationModLogOutfitStringsDescID"] = "NetworkPeer를 통해 복장 스트링 업데이트가 호출될 때 로그가 기록됩니다. - 이로 인해 성능 저하가 발생할 수 있습니다.",
+		["RestorationModDebugOptionsDescID"] = "디버깅용 옵션. 이 옵션은 필요할때만 켜주십시오!",
+			["RestorationModLogSpawnGroupsTitleID"] = "스폰 그룹 로그 생성",
+			["RestorationModLogSpawnGroupsDescID"] = "적 스폰 시 로그를 생성합니다. 성능 저하가 발생할 수 있습니다.",		
+			["RestorationModLogOutfitStringsTitleID"] = "복장 스트링 호출 로그 생성",
+			["RestorationModLogOutfitStringsDescID"] = "NetworkPeer를 통해 복장 스트링 업데이트가 호출될 때 로그를 생성합니다. 성능 저하가 자주 발생할 수 있습니다.",
 
 		--EXTRA OPTIONS
 		["RestorationModHearNonLocalPECMTitleID"] = "다른 플레이어의 휴대용 ECM 사운드 재생",

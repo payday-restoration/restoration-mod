@@ -145,7 +145,7 @@ end
 ]]--
 
 --Refactored from vanilla code to be a bit easier to read and debug. Also adds timestamp support.
-local debug_spawn_groups = true
+local debug_spawn_groups = restoration.Options:GetValue("LogSpawnGroups")
 --Should stick these in a global table somewhere since I constantly paste them in for debugging purposes.
 	local function value_of(v, k, indent, seen)
 		indent = indent and indent .. "    " or ""

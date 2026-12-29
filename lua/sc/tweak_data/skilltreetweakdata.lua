@@ -3813,7 +3813,7 @@ function SkillTreeTweakData:init(tweak_data)
 				desc_id = "menu_deck19_5_desc_sc",
 				name_id = "menu_deck19_5",
 				upgrades = {
-					"player_damage_control_auto_shrug_1",
+					"player_armor_to_health_refund",
 					"player_alarm_pager_speed_multiplier"
 				},
 				icon_xy = {

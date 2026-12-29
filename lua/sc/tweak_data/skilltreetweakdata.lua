@@ -2570,7 +2570,7 @@ function SkillTreeTweakData:init(tweak_data)
 			{
 				upgrades = {
 					"player_infiltrator_stacks_on_ranged_kills",
-					"player_infiltrator_stack_to_centimetres_1",
+					"player_infiltrator_stack_to_centimetres",
 					"player_damage_dampener_close_contact_2"
 				},
 				cost = 200,

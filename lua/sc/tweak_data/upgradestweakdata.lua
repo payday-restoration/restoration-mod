@@ -4466,7 +4466,7 @@ function UpgradesTweakData.mrwi_deck9_options()
 			desc_id = "menu_deck8_mrwi_desc",
 			upgrades = {
 				"player_infiltrator_stacks_on_ranged_kills",
-				"player_infiltrator_stack_to_centimetres_1",
+				"player_infiltrator_stack_to_centimetres",
 				"player_damage_dampener_close_contact_2",
 				"player_infiltrator_extra_mark_time_1",
 				"player_passive_loot_drop_multiplier_1"

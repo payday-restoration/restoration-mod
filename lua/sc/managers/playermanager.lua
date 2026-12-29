@@ -1395,7 +1395,7 @@ function PlayerManager:_trigger_infiltrator_kills(equipped_unit, variant, killed
 
 		-- Intelligence stack buildup and consumption
 		if variant == "melee" then
-			self:_trigger_infiltrator_mark_all_enemies_around()
+			self:_trigger_infiltrator_mark_all_enemies_around(killed_unit)
 		else
 			self._infiltrator_intelligence_stacks = math.min(self._infiltrator_intelligence_stacks + 1, tweak_data.upgrades.infiltrator_max_stacks)
 			managers.hud:add_skill("intelligence")
@@ -1411,8 +1411,13 @@ end
 
 -- Marks enemies nearby on melee kills as an Infiltrator.
 -- See PlayerManager:_trigger_infiltrator_kills() for the entry point here.
-function PlayerManager:_trigger_infiltrator_mark_all_enemies_around()
-	local pos = self:player_unit():position()
+function PlayerManager:_trigger_infiltrator_mark_all_enemies_around(killed_unit)
+	local pos = killed_unit:movement() and killed_unit:movement():m_pos()
+
+	if not pos then
+		return
+	end
+
 	local area = self:upgrade_value("player", "infiltrator_default_marking_distance") + self:upgrade_value("player", "infiltrator_stack_to_centimetres") * self._infiltrator_intelligence_stacks
 
 	if area == 0 then

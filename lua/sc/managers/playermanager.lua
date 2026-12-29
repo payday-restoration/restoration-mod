@@ -1390,7 +1390,7 @@ function PlayerManager:_trigger_infiltrator_kills(equipped_unit, variant, killed
 		-- Heal on kill
 		-- (Comes before the rest so we can use the intelligence stack count)
 		if self:has_category_upgrade("player", "infiltrator_heal_on_kill") and (killed_unit_was_marked or variant == "melee") and not unit_was_civilian then
-			self:_trigger_infiltrator_heal_on_kill(killed_unit)
+			self:_trigger_infiltrator_heal_on_kill(killed_unit, variant)
 		end
 
 		-- Intelligence stack buildup and consumption
@@ -1430,13 +1430,18 @@ function PlayerManager:_trigger_infiltrator_mark_all_enemies_around()
 end
 
 -- Heals when killing marked enemies as Infiltrator.
+-- Kill method is the takedown's variant. We're mainly curious about whether it's melee or not.
 -- See PlayerManager:_trigger_infiltrator_kills() for the entry point here.
-function PlayerManager:_trigger_infiltrator_heal_on_kill(killed_unit)
+function PlayerManager:_trigger_infiltrator_heal_on_kill(killed_unit, kill_method)
 	local upgrade = self:upgrade_value("player", "infiltrator_heal_on_kill")
 	local damage_ext = self:player_unit():character_damage()
 	local heal = upgrade.base or 0
 	local enemy_mult = nil
-	local intelligence_stack_mult = 1 + self:upgrade_value("player", "infiltrator_heal_multiplier_on_melee_kill") * self._infiltrator_intelligence_stacks
+
+	-- Should only be anything higher than 1 (i.e., unchanged) on melee kills.
+	local intelligence_stack_mult = 1 + (kill_method == "melee" and (self:upgrade_value("player", "infiltrator_heal_multiplier_on_melee_kill") * self._infiltrator_intelligence_stacks) or 0)
+
+
 
 	local check_order = deep_clone(upgrade.ene_mult)
 	for i, priority in pairs(check_order) do

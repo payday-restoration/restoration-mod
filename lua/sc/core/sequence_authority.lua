@@ -67,7 +67,7 @@ end
 function A:log(key,message)
  if self.warnings[key] then return end
  self.warnings[key]=true
- if log then log('[SequenceAuthority] '..message) end
+ if log and restoration.Options:GetValue("LogSpawnGroups") then log('[SequenceAuthority] '..message) end
 end
 function A:reset_world()
  self.units,self.nodes,self.warnings=weak(),weak(),{}

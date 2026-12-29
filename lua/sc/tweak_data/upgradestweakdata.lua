@@ -2380,7 +2380,7 @@ Hooks:PostHook(UpgradesTweakData, "_init_pd2_values", "ResSkillsInit", function(
 	-- Prioritization heal on kill when killing marked enemies.
 	self.values.player.infiltrator_heal_on_kill = {
 		{
-			base = 0.2,
+			base = 0.3,
 
 			-- Prioritization heal multiplier when killing marked specials and elites.
 			ene_mult = {
@@ -2414,7 +2414,7 @@ Hooks:PostHook(UpgradesTweakData, "_init_pd2_values", "ResSkillsInit", function(
 
 	-- Interrogation: Multiply healing by this much on melee kills per Intelligence stack (in addition to the healing you'd receive).
 	self.values.player.infiltrator_heal_multiplier_on_melee_kill = {
-		0.2
+		0.4
 	}
 
 	-- Callouts: damage penalty to cops marked by the infiltrator.

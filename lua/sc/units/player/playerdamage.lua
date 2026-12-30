@@ -1663,7 +1663,7 @@ function PlayerDamage:_max_armor()
 	]]--
 	
 	if managers.player:has_category_upgrade("player", "armor_to_health_conversion") then
-		local conversion_factor = managers.player:upgrade_value("player", "armor_to_health_conversion") * 0.01
+		local conversion_factor = (managers.player:upgrade_value("player", "armor_to_health_conversion") - managers.player:upgrade_value("player", "armor_to_health_refund")) * 0.01
 		max_armor = max_armor * (1 - conversion_factor)
 	end
 	

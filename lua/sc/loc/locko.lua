@@ -6298,10 +6298,10 @@ Hooks:Add("LocalizationManagerPostInit", "SC_Localization_Perk_Decks_Eng", funct
 		["menu_deck8_7"] = "심문",
 		["menu_deck8_9"] = "호출",
 		
-		["menu_deck8_1_desc_sc"] = "원거리 공격으로 적을 처치 시 첩보 중첩을 부여합니다. 최대 중첩 수는 #{skill_color}#$perk_value_1##까지 보유할 수 있습니다. 근접 공격으로 척 처치 시 보유한 모든 첩보 중첩을 소모하여 주변의 모든 적에게 표식을 남기며, 소모된 중첩 하나 당 표식 반경이 #{skill_color}#$perk_value_2## 미터씩 증가합니다.\n\n당신을 노리는 적이 #{skill_color}#$perk_value_3##미터 이내에 있을 때, 받는 피해가 #{skill_color}#$perk_value_4## 감소합니다.",
+		["menu_deck8_1_desc_sc"] = "원거리 공격으로 적을 처치 시 첩보를 받습니다. 최대 첩보 수는 #{skill_color}#$perk_value_1##까지 보유할 수 있습니다. 근접 공격으로 적 처치 시 보유한 모든 첩보 중첩을 소모하여 주변의 모든 적에게 표식을 남기며, 소모된 중첩 하나당 근접 공격으로 적 처치할 때 적용되는 표식 반경이 #{skill_color}#$perk_value_2##미터 증가합니다.\n\n당신을 노리는 적이 #{skill_color}#$perk_value_3##미터 이내에 있을 때, 받는 피해가 #{skill_color}#$perk_value_4## 감소합니다.",
 		["menu_deck8_3_desc_sc"] = "표식이 부여된 적을 처치하면 체력을 #{skill_color}#$perk_value_1## 회복합니다. 표식이 부여된 특수 혹은 정예 적을 처치하면 #{skill_color}#$perk_value_2##만큼, 불도저와 캡틴을 처치 시 #{skill_color}#$perk_value_3##만큼 회복합니다. 근접 공격으로 처치 시 표식 부여와 관계 없이 회복합니다.\n\n적 표식 지속 시간이 #{skill_color}#$perk_value_4## 증가합니다.\n\n회피율이 #{skill_color}#$perk_value_5## 증가합니다.",
 		["menu_deck8_5_desc_sc"] = "표식이 부여된 적을 처치하면 #{skill_color}#$perk_value_1## 미터 이내에 표식이 부여되지 않는 가장 가까운 적에게 표식을 부여하며, 주변에 표식이 부여되지 않은 적이 없으면, 가장 가까운 표식이 부여된 적의 표식 지속 시간을 갱신합니다.\n\n당신을 노리는 적이 #{risk}#$perk_value_3##미터 이내에 있을 때, 회피율을 #{skill_color}#$perk_value_4## 얻습니다.\n\n적 표식 지속 시간이 #{skill_color}#$perk_value_2## 증가합니다.",
-		["menu_deck8_7_desc_sc"] = "근접 공격으로 적을 처치하면 주변 적에게 표식을 부여하는 범위가 #{skill_color}#$perk_value_1## 미터 증가하고, 첩보 중첩을 소모할 때마다 회복하는 양이 #{skill_color}#$perk_value_2## 증가합니다.\n\n적 표식 지속 시간이 #{skill_color}#$perk_value_3## 증가합니다.\n\n회피율이 추가로 #{skill_color}#$perk_value_4## 증가합니다.",
+		["menu_deck8_7_desc_sc"] = "근접 공격으로 적을 처치하면 처치된 대상 주변의 적 표식 범위가 #{skill_color}#$perk_value_1##미터 증가하고, 첩보 중첩을 소모할 때마다 회복하는 양이 #{skill_color}#$perk_value_2## 증가합니다.\n\n적 표식 지속 시간이 #{skill_color}#$perk_value_3## 증가합니다.\n\n회피율이 추가로 #{skill_color}#$perk_value_4## 증가합니다.",
 		["menu_deck8_9_desc_sc"] = "어떤 방법이든 표식이 부여된 적은 당신과 동료에게 피해를 #{skill_color}#$perk_value_1## 적게 가합니다.\n\n#{risk}#주의: 이 효과는 여러 인필트레이터가 같은 적을 표식을 부여하더라도 중첩되지 않습니다.##\n\n적 표식 지속 시간이 #{skill_color}#$perk_value_2## 증가합니다.\n\n덱 완료 보너스: PAYDAY 카드에서 높은 등급의 아이템을 얻을 확률이 #{skill_color}#10%## 상승합니다.",
 
 		--Sociopath--
@@ -6396,9 +6396,9 @@ Hooks:Add("LocalizationManagerPostInit", "SC_Localization_Perk_Decks_Eng", funct
 		["menu_deck18_9_desc_sc"] = "근접 무기로 적을 적중할 때마다 #{skill_color}#$perk_value_2##초 동안 #{skill_color}#$perk_value_1##의 체력을 회복하며, 최대 #{skill_color}#$perk_value_3##번까지 중첩됩니다.\n\n덱 완료 보너스: PAYDAY 카드에서 높은 등급의 아이템을 얻을 확률이 #{skill_color}#10%## 상승합니다.",
 
 		--Sweet liquor eases the pain--
-		["menu_deck19_1_desc_sc"] = "투척 무기 대신 사용할 수 있는 #{skill_color}#힙 플라스크##가 잠금 해제됩니다.\n\n받은 피해의 #{skill_color}#$perk_value_1##가 #{skill_color}#$perk_value_2##초에 걸쳐 받습니다.\n\n플라스크를 사용하면 누적 피해를 즉시 무효화시킵니다.\n\n누적 피해가 무효화될 때, #{skill_color}#$perk_value_8##초간 남은 지속 피해의 #{skill_color}#$perk_value_3##만큼씩 회복합니다.\n\n플라스크는 #{important_1}#$perk_value_4##초의 재사용 대기 시간이 있습니다.\n\n방탄량이 #{important_1}#$perk_value_5## 감소하고 체력이 #{skill_color}#$perk_value_6## 증가합니다.\n\n방탄복이 파괴되었을때, 피해 유예 시간이 #{important_1}#$perk_value_7## 감소하지만 지속 피해를 무효화할 때 받는 다음 피해는 제외됩니다.\n#{risk}#주의: 회피 유예 시간은 영향을 받지 않습니다.##",
+		["menu_deck19_1_desc_sc"] = "투척 무기 대신 사용할 수 있는 #{skill_color}#힙 플라스크##가 잠금 해제됩니다.\n\n받은 피해의 #{skill_color}#$perk_value_1##가 #{skill_color}#$perk_value_2##초에 걸쳐 받습니다.\n\n플라스크를 사용하면 누적 피해를 즉시 무효화시킵니다.\n\n누적 피해가 무효화될 때, #{skill_color}#$perk_value_8##초간 남은 지속 피해의 #{skill_color}#$perk_value_3##만큼씩 회복합니다.\n\n플라스크는 #{important_1}#$perk_value_4##초의 재사용 대기 시간이 있습니다.\n\n방탄량이 #{important_1}#$perk_value_5## 감소하지만 감소한 방탄량만큼 체력이 증가합니다.\n\n방탄복이 파괴되었을때, 피해 유예 시간이 #{important_1}#$perk_value_7## 감소하지만 지속 피해를 무효화할 때 받는 다음 피해는 제외됩니다.\n#{risk}#주의: 회피 유예 시간은 영향을 받지 않습니다.##",
 		["menu_deck19_3_desc_sc"] = "적을 처치할 때마다 플라스크의 재사용 대기 시간이 #{skill_color}#$perk_value_1##초씩 감소합니다.\n\n회피량이 #{skill_color}#$perk_value_2## 증가합니다.",
-		["menu_deck19_5_desc_sc"] = "#{skill_color}#$perk_value_1##초간 피해를 입지 않으면 남아있는 모든 누적 피해가 무효화되며 무효화된 누적 피해의 #{skill_color}#$perk_value_3##만큼 회복합니다.\n\n페이저를 응답하는 속도가 #{skill_color}#$perk_value_2## 빨라집니다.",
+		["menu_deck19_5_desc_sc"] = "미덕(1번 카드)의 방탄량 감소 효과가 제거되며, 체력 증가 효과는 유지됩니다.\n\n페이저를 응답하는 속도가 #{skill_color}#$perk_value_2## 빨라집니다.",
 		["menu_deck19_7_desc_sc"] = "체력이 #{skill_color}#$perk_value_1## 이하일 경우, 적을 처치할 때마다 플라스크의 재사용 대기 시간이 #{skill_color}#$perk_value_2##초씩 감소합니다.",
 		["menu_deck19_9_desc_sc"] = "되살아났을때 최대 체력의 #{skill_color}#$perk_value_1##를 회복합니다.\n\n덱 완료 보너스: PAYDAY 카드에서 높은 등급의 아이템을 얻을 확률이 #{skill_color}#10%## 상승합니다.",
 

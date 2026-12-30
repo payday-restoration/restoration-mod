@@ -1799,16 +1799,20 @@ Hooks:PostHook(PlayerDamage, "update" , "ResDamageInfoUpdate" , function(self, u
 	self._in_smoke_bomb = 0.0
 	self._selected_smoke_screen = nil
 
-	for _, smoke_screen in ipairs(pm._smoke_screen_effects or {}) do
-		if smoke_screen:is_in_smoke(self._unit) then
-			if smoke_screen:mine() then
-				self._in_smoke_bomb = 2.0
-				self._selected_smoke_screen = smoke_screen
-			elseif self._in_smoke_bomb < 1.0 then
-				-- To cover the case where there are two Sicarios. Whoever threw their smoke bomb second would
-				-- "overwrite" the other Sicario's full benefit.
-				self._in_smoke_bomb = 1.0
-				self._selected_smoke_screen = smoke_screen
+	if alive(self._unit) and self._unit.movement then
+		local m_pos = self._unit:movement():m_pos()
+
+		for _, smoke_screen in ipairs(pm:smoke_screens()) do
+			if smoke_screen:is_in_smoke(m_pos) then
+				if smoke_screen:mine() then
+					self._in_smoke_bomb = 2.0
+					self._selected_smoke_screen = smoke_screen
+				elseif self._in_smoke_bomb < 1.0 then
+					-- To cover the case where there are two Sicarios. Whoever threw their smoke bomb second would
+					-- "overwrite" the other Sicario's full benefit.
+					self._in_smoke_bomb = 1.0
+					self._selected_smoke_screen = smoke_screen
+				end
 			end
 		end
 	end

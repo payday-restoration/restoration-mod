@@ -297,11 +297,11 @@ Hooks:PostHook(MutatorTweakData, "init_piggybank", "res_init_piggybank", functio
 			position = Vector3(4616, 55, -20),
 			rotation = Rotation(90, 0, 0)
 		},
-		xmn_hox1 = {
+		hox_1_xmas = {
 			position = Vector3(10185, 7877, -2252),
 			rotation = Rotation(-90, 6, -4.26887e-007)
 		},
-		xmn_hox2 = {
+		hox_2_xmas = {
 			position = Vector3(-189, 3191, -500),
 			rotation = Rotation(0, 0, -0)
 		},

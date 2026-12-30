@@ -33,6 +33,11 @@ Hooks:PostHook( LevelsTweakData, "init", "SC_levels", function(self)
 	self.ai_groups.lapd = lapd
 	self.ai_groups.fbi = fbi
 	
+	--[[
+	
+	The grinch has struck
+	Green fucker
+	 
 	--Christmas Dozer/Cloaker jingle bells
 	if restoration and restoration.Options:GetValue("OTHER/Holiday") then
 		if Month == 12 then
@@ -47,6 +52,7 @@ Hooks:PostHook( LevelsTweakData, "init", "SC_levels", function(self)
 			end					
 		end
 	end
+	--]]
 	
 	--///MEXICAN LEVELS\\\--
 	self.mex_cooking.ai_group_type = federales 
@@ -428,61 +434,7 @@ Hooks:PostHook( LevelsTweakData, "init", "SC_levels", function(self)
 	self.mus.player_style = "sneak_suit"
 	
 	--//CHRISTMAS HEISTS\\--
-	
-	--hoxton breakout xmas day 1
-	table.insert(self._level_index, "xmn_hox1")
-	
-	self.xmn_hox1 = {
-		name_id = "heist_xmn_hox1",
-		briefing_id = "heist_hox_1_briefing",
-		briefing_dialog = "Play_pln_hb1_brf_01",
-		world_name = "narratives/dentist/hox/stage_1_xmn",
-		intro_event = "Play_pln_hb1_intro_01",
-		outro_event = {
-			"Play_pln_hb1_end_01"
-		},
-		music = "heist",
-		package = "packages/narr_hox_1",
-		cube = "cube_apply_heist_bank",
-		block_AIs = {
-			old_hoxton = true
-		},
-		ai_group_type = america,
-		player_style = "xmas_tuxedo",
-		load_screen = "guis/dlcs/xmn/textures/loading/job_hox_1_xmn_df"
-	}
-
-	--hoxton breakout xmas day 2
-	table.insert(self._level_index, "xmn_hox2")
-
-	self.xmn_hox2 = {
-		name_id = "heist_xmn_hox2",
-		briefing_id = "heist_hox_2_briefing",
-		briefing_dialog = "Play_rb5_hb2_brf_01",
-		world_name = "narratives/dentist/hox/stage_2_xmn",
-		intro_event = "Play_rb5_hb2_intro_01",
-		outro_event = {
-			"Play_rb5_hb2_end_01"
-		},
-		music = "heist",
-		package = "packages/narr_hox_2",
-		cube = "cube_apply_heist_bank",
-		block_AIs = {
-			old_hoxton = true
-		},
-		ai_group_type = fbi,
-		player_style = "xmas_tuxedo",
-		load_screen = "guis/dlcs/xmn/textures/loading/job_hox_2_xmn_df"
-	}
-	
-	--breakin' feds xmas
-	table.insert(self._level_index, "xmn_tag")
-	self.xmn_tag = deep_clone(self.tag)
-	self.xmn_tag.name_id = "heist_xmn_tag_name"
-	self.xmn_tag.world_name = "narratives/locke/tag_xmn"
-	self.xmn_tag.player_style = "xmas_tuxedo"
-	self.xmn_tag.load_screen = "guis/dlcs/xmn/textures/loading/job_tag_xmn_df"
-		
+			
 	--[[
 	
 	--Zombies on H&T for the holidays--

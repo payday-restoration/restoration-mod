@@ -1591,7 +1591,7 @@ local crew_wep_preset = {
 		self.swat_van_turret_module.SUPPRESSION = 1
 		self.swat_van_turret_module.SPREAD = 3
 		--Just so all they do is protect cop spawn points instead of shredding you at range, the heist is shit enough
-		if job == "hox_1" or job == "xmn_hox1" then
+		if job == "hox_1" or job == "hox_1_xmas" then
 			self.swat_van_turret_module.FIRE_RANGE = 1500
 		else
 			self.swat_van_turret_module.FIRE_RANGE = 4000

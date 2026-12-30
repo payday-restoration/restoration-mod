@@ -977,7 +977,7 @@ Dunno what's worse, this or the DSL (Dick Sucking Lips) crash
 local unit_ids = Idstring("unit")
 -- Deleting dozer hats cause it blows people up, pls gib standalone that's always loaded
 function CopBase:_chk_spawn_gear()
-	local region = tweak_data.levels:get_ai_group_type()
+	local region = tweak_data.l	evels:get_ai_group_type()
 	local difficulty_index = tweak_data:difficulty_to_index(Global and Global.game_settings and Global.game_settings.difficulty or "overkill")
 
 	-- Using this only so we can slap this on custom heists
@@ -999,6 +999,10 @@ function CopBase:_chk_spawn_gear()
 	end
 end
 --]]
+
+function CopBase:_chk_spawn_gear()
+	-- Can't have DICK
+end
 
 -- Random Weapons For Enemies
 local weapons_map = {

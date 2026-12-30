@@ -112,7 +112,7 @@ function restoration:Init()
 		constantine_resort_lvl = restoration.captain_types.summer, --Scarlett Resort (Constantine Scores)
 
 		--Spring
-		xmn_hox2 = restoration.captain_types.spring, --Hoxout Day 2, christmas
+		hox_2_xmas = restoration.captain_types.spring, --Hoxout Day 2, christmas
 		firestarter_3 = restoration.captain_types.spring, --firestarter day 3
 		arm_for = restoration.captain_types.spring, --train heist
 		arm_for_restoration = restoration.captain_types.spring,	--train heist restoration edit
@@ -229,7 +229,7 @@ function restoration:Init()
 	restoration.stealth_ponr_behavior = {
 		"cage", --Carshop
 		"tag", --Breaking Feds
-		"xmn_tag", --Breaking Feds Xmas
+		"tag_xmas", --Breaking Feds Xmas
 		"kosugi", --Shadow Raid
 		"dark", --Murky Station
 		"fish", --Yacht
@@ -382,7 +382,7 @@ function restoration:Init()
 		"peta2", --Goats day 2
 		"nail",	--Lab Rats
 		"hox_1", --Hoxout D1
-		"xmn_hox_1", --Xmas edition
+		"hox_1_xmas", --Xmas edition
 		--Skirmish heists below
 		"skmc_mad",
 		"skm_red2",
@@ -450,7 +450,7 @@ function restoration:Init()
 		"pent",  -- Mountain Master
 		"lvl_friday",  -- Crashing Capitol (Mallbank)
 		-- "hox_1",  -- Hoxton Breakout day 1
-		-- "xmn_hox_1"  -- Hoxton Breakout day 1 (Christmas)
+		-- "hox_1_xmas"  -- Hoxton Breakout day 1 (Christmas)
 		-- Custom Heists --
 		"the_factory",  -- Eclipse Research Facility
 	}

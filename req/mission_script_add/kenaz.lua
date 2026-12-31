@@ -1,9 +1,6 @@
 local pro_job = Global.game_settings and Global.game_settings.one_down
 local difficulty = tweak_data:difficulty_to_index(Global.game_settings and Global.game_settings.difficulty or "normal")
 local ben_dozer =  "units/pd2_mod_bravo/characters/ene_bravo_bulldozer/ene_bravo_bulldozer"
-local surprise_cloaker = ((difficulty >= 8) and "units/pd2_dlc_vip/characters/ene_spook_cloak_1/ene_spook_cloak_1" or "units/payday2/characters/ene_spook_1/ene_spook_1")
-local shields =  ((difficulty >= 8) and "units/pd2_dlc_vip/characters/ene_phalanx_1_assault/ene_phalanx_1_assault" or "units/pd2_mod_lapd/characters/ene_city_shield/ene_city_shield")
-local sniper  =  ((difficulty >= 8) and "units/pd2_dlc_vip/characters/ene_titan_sniper/ene_titan_sniper" or "units/pd2_mod_lapd/characters/ene_sniper_3/ene_sniper_3")
 local grunt_1 =  ((difficulty >= 8) and "units/pd2_mod_bravo/characters/ene_bravo_rifle/ene_bravo_rifle" or "units/payday2/characters/ene_swat_heavy_1/ene_swat_heavy_1")
 local grunt_2 =  ((difficulty >= 8) and "units/pd2_mod_bravo/characters/ene_bravo_shotgun/ene_bravo_shotgun" or "units/payday2/characters/ene_swat_1/ene_swat_1")
 local grunt_3 =  ((difficulty >= 8) and "units/pd2_mod_bravo/characters/ene_bravo_lmg/ene_bravo_lmg" or "units/payday2/characters/ene_swat_heavy_r870/ene_swat_heavy_r870")
@@ -139,6 +136,7 @@ local enable_thetank = {
 local optsBravo_Dozer = {
 	enemy = ben_dozer,
 	enabled = true,
+	spawn_action = "e_sp_down_5_5m",
 	participate_to_group_ai = true,
 	on_executed = { { id = 400011, delay = 0 }, },
 }
@@ -161,21 +159,25 @@ local enable_vault_stairs_unit = {
 }
 local opts_vault_stairs_unit01 = {
 	enemy_table = grunt_table,
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	on_executed = { { id = 400017, delay = 0, } },
 }
 local opts_vault_stairs_unit02 = {
 	enemy_table = grunt_table,
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	on_executed = { { id =  400018, delay = 0, } },
 }
 local opts_vault_stairs_unit03 = {
 	enemy_table = grunt_table,
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	on_executed = { { id = 400019, delay = 0, } },
 }
 local opts_vault_stairs_unit04 = {
 	enemy_table = grunt_table,
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	on_executed = { { id = 400020, delay = 0, } },
 }
@@ -203,14 +205,14 @@ local enable_gunners_ds_pro = {
 }
 local opts_gunner_dspj_01 = {
 	enemy = gunner,
-	spawn_action = "e_sp_clk_3m_dwn_vent",
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	participate_to_group_ai = true,
 	on_executed = {  { id = 400026, delay = 2.5, }, },
 }
 local opts_gunner_dspj_02 = {
 	enemy = gunner,
-	spawn_action = "e_sp_clk_3m_dwn_vent",
+	spawn_action = "e_sp_down_5_5m",
 	enabled = true,
 	participate_to_group_ai = true,
 	on_executed = {  { id = 400027, delay = 2.5, }, },
@@ -237,32 +239,32 @@ return {
 		restoration:gen_toggleelement(400007, "disable_ponrs", opts_disable_ponrs),
 		-- FWB styled vault ambush
 		-- Dozer (ONLY IN DS, probably has a chance of spawning)
-		restoration:gen_dummy(400008, "outside_vault_dozer", Vector3(24, 418, -893.448), Rotation(-180, 0, -0), optsBravo_Dozer),
+		restoration:gen_dummy(400008, "outside_vault_dozer", Vector3(317.558, 394.636, -499.5), Rotation(175, 0, -0), optsBravo_Dozer),
 		restoration:gen_toggleelement(400009, "disable_bravo_dozer", disable_thetank),
 		restoration:gen_toggleelement(400010, "enable_bravo_dozer", enable_thetank),
 
-		restoration:gen_so(400011, "brav_doz_so", Vector3(24, -688, -893.448), Rotation(-180, 0, -0), optsDefend_SO),
+		restoration:gen_so(400011, "brav_doz_so", Vector3(21.107, 1169.1, 100.501), Rotation(179, 0, -0), optsDefend_SO),
 		restoration:gen_missionscript(400012, "spawn_ds_brav_doz", spawn_brav_doz), 
 		
 		-- Regular units by the stairs (replacing the shield wall)
-		restoration:gen_dummy(400013, "stair_unit_01", Vector3(200, -100, -499.5), Rotation(175, 0, -0), opts_vault_stairs_unit01),
-		restoration:gen_dummy(400014, "stair_unit_02", Vector3(299.985, -98.255, -499.5), Rotation(-176, 0, -0), opts_vault_stairs_unit02),
-		restoration:gen_dummy(400015, "stair_unit_03", Vector3(400, -100, -499.5), Rotation(179, 0, -0), opts_vault_stairs_unit03),
-		restoration:gen_dummy(400016, "stair_unit_04", Vector3(476, -92, -499.5), Rotation(179, 0, -0), opts_vault_stairs_unit04),
-		restoration:gen_so(400017, "vault_stair_so_1", Vector3(200, -100, -499.5), Rotation(175, 0, -0), optsDefend_SO),
+		restoration:gen_dummy(400013, "stair_unit_01",  Vector3(324.472, 117.981, -499.5), Rotation(175, 0, -0), opts_vault_stairs_unit01),
+		restoration:gen_dummy(400014, "stair_unit_02",  Vector3(324.472, 117.981, -499.5), Rotation(175, 0, -0), opts_vault_stairs_unit02),
+		restoration:gen_dummy(400015, "stair_unit_03",  Vector3(317.558, 394.636, -499.5), Rotation(175, 0, -0), opts_vault_stairs_unit03),
+		restoration:gen_dummy(400016, "stair_unit_04",  Vector3(317.558, 394.636, -499.5), Rotation(175, 0, -0), opts_vault_stairs_unit04),
 
-		restoration:gen_so(400018, "vault_stair_so_2", Vector3(299.985, -98.255, -499.5), Rotation(-176, 0, -0), optsDefend_SO),
-		restoration:gen_so(400019, "vault_stair_so_3",  Vector3(400, -100, -499.5), Rotation(179, 0, -0), optsDefend_SO),
-		restoration:gen_so(400020, "vault_stair_so_4",  Vector3(476, -92, -499.5), Rotation(179, 0, -0), optsDefend_SO),
+		restoration:gen_so(400017, "vault_stair_so_1",  Vector3(231, 435, 199.999), Rotation(5, 0, -0). optsDefend_SO),
+		restoration:gen_so(400018, "vault_stair_so_2", Vector3(-207.656, 140.072, 199.999), Rotation(-5, 0, 0), optsDefend_SO),
+		restoration:gen_so(400019, "vault_stair_so_3",  Vector3(-424.239, 230.452, 199.999), Rotation(-47, 0, -0), optsDefend_SO),
+		restoration:gen_so(400020, "vault_stair_so_4",  Vector3(446, 375, 199.999),Rotation(40, 0, -0), optsDefend_SO),
 		restoration:gen_toggleelement(400021,"disable_vault_stairs_unit", disable_vault_stairs_unit),
 		restoration:gen_toggleelement(400022,"enable_vault_stairs_unit", enable_vault_stairs_unit),
 		restoration:gen_missionscript(400023, "vault_stairs_units", spawn_vault_units),
 
-		-- LMG GUnners by railings (DSPJ only, yes this is my first time actually doing something like this shut up)
+		-- LMG GUnners by outside of the security room (DSPJ only, yes this is my first time actually doing something like this shut up)
 		restoration:gen_dummy(400024, "ds_gunner_01", Vector3(324.472, 117.981, -499.5), Rotation(175, 0, -0),  opts_gunner_dspj_01),
 		restoration:gen_dummy(400025, "ds_gunner_02",  Vector3(317.558, 394.636, -499.5), Rotation(175, 0, -0), opts_gunner_dspj_02),
-		restoration:gen_so(400026, "gunner_so_01",  Vector3(9.117, -90.326, -499.5), Rotation(175, 0, -0), optsDefend_SO),
-		restoration:gen_so(400027, "gunner_so_01", Vector3(-180.16, -73.767, -499.5), Rotation(175, 0, -0) , optsDefend_SO),
+		restoration:gen_so(400026, "gunner_so_01", Vector3(92, 1287, 99.999), Rotation(165, 0, -0), optsDefend_SO),
+		restoration:gen_so(400027, "gunner_so_01", Vector3(-10.388, 1314.44, 99.999), Rotation(165, 0, -0), optsDefend_SO),
 		restoration:gen_toggleelement(400028, "disable_dspj_gunners", disable_gunners_ds_pro),
 		restoration:gen_toggleelement(400029, "enable_dspj_gunners",  enable_gunners_ds_pro),
 		restoration:gen_missionscript(400030, "spawn_dspj_exclusive_gunners", spawn_dspj_gunners_railing),

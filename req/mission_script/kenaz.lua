@@ -68,7 +68,7 @@ return {
 		},
 	},
 	-- Spawn units  when the vault door opens 
-	[100851] = {
+	[100379] = {
 		on_executed = {
 			{ id = 400012, delay = 0, },
 			{ id = 400023, delay = 0, },

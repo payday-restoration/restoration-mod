@@ -170,10 +170,10 @@ function restoration:Init()
 		Gensec_HQ = restoration.captain_types.autumn, --Gensec HQ Raid day 2
 		hwu = restoration.captain_types.autumn, -- Avalon's Shadow
 		skm_firestarter_2 = restoration.captain_types.autumn,--FBI Holdout
-		skm_tbh = restoration.captain_types.autumn,--TBA Holdout
-		money_tbh = restoration.captain_types.autumn,--TBA Heist
-		skm_tbh_xmas = restoration.captain_types.autumn,--TBA Holdout
-		money_tbh_xmas = restoration.captain_types.autumn,--TBA Heist
+		skm_tbh = restoration.captain_types.autumn,--Tacobell Holdout
+		money_tbh = restoration.captain_types.autumn,--Tacobell Heist
+		skm_tbh_xmas = restoration.captain_types.autumn,--Tacobell Holdout Xmas
+		money_tbh_xmas = restoration.captain_types.autumn,--Tacobell Heist Xmas
 
 		--I'm not typing out the whole name
 		help = restoration.captain_types.hvh, --Prison Nightmare
@@ -184,6 +184,7 @@ function restoration:Init()
 		funbank = restoration.captain_types.hvh, --FunBank: Specials
 		crash_course = restoration.captain_types.hvh, --REDACTED
 		ascension_III = restoration.captain_types.hvh --Ascension (project eclipse 3)
+		bo87 = restoration.captain_types.hvh --Fnaf Heist
 	}
 
 	--HVH replaces Spring during the month of Halloween
@@ -363,10 +364,11 @@ function restoration:Init()
 		"gunw_lvl",  -- Gun Waashing
 		"R&amp;B Bank", -- RNB Bank (Notoriety port)
 		"skm_tbh", --Taco Bell Holdout
-		"skm_tbh_xmas", --TAce Bell Holdour Christmas
+		"skm_tbh_xmas", --Tacobell Holdout Christmas
 		"money_tbh", --Taco Bell Raid
 		"money_tbh_xmas", --Tacobell Raid Christmas
 		"dch" --Dark Carnival Holdout
+		"bo87" --Heist of 17
 	}
 	--For levels that have aggressive scripted spawns, or spawn placement such that enemies are constantly spawned next to players.
 	restoration.very_tiny_levels = {

@@ -183,7 +183,7 @@ function restoration:Init()
 		daymare = restoration.captain_types.hvh, --Hell's Nightmare
 		funbank = restoration.captain_types.hvh, --FunBank: Specials
 		crash_course = restoration.captain_types.hvh, --REDACTED
-		ascension_III = restoration.captain_types.hvh --Ascension (project eclipse 3)
+		ascension_III = restoration.captain_types.hvh, --Ascension (project eclipse 3)
 		bo87 = restoration.captain_types.hvh --Fnaf Heist
 	}
 
@@ -367,7 +367,7 @@ function restoration:Init()
 		"skm_tbh_xmas", --Tacobell Holdout Christmas
 		"money_tbh", --Taco Bell Raid
 		"money_tbh_xmas", --Tacobell Raid Christmas
-		"dch" --Dark Carnival Holdout
+		"dch", --Dark Carnival Holdout
 		"bo87" --Heist of 17
 	}
 	--For levels that have aggressive scripted spawns, or spawn placement such that enemies are constantly spawned next to players.
